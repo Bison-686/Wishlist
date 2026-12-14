@@ -1,0 +1,20 @@
+{
+  "rules": {
+    // Only these two Google accounts can read or change anything.
+    // Find-and-replace both email placeholders, then paste this into
+    // Firebase console → Realtime Database → Rules → Publish.
+    // Do this LAST — see DATABASE-SETUP.md, part 2.
+    "wishes": {
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'KIRTI_EMAIL_HERE' || auth.token.email == 'AMOL_EMAIL_HERE')",
+      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'KIRTI_EMAIL_HERE' || auth.token.email == 'AMOL_EMAIL_HERE')"
+    },
+    "photos": {
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'KIRTI_EMAIL_HERE' || auth.token.email == 'AMOL_EMAIL_HERE')",
+      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'KIRTI_EMAIL_HERE' || auth.token.email == 'AMOL_EMAIL_HERE')"
+    },
+    "settings": {
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'KIRTI_EMAIL_HERE' || auth.token.email == 'AMOL_EMAIL_HERE')",
+      ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'KIRTI_EMAIL_HERE' || auth.token.email == 'AMOL_EMAIL_HERE')"
+    }
+  }
+}

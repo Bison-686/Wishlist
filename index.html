@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07080d">
+<title>Our Bucketlist</title>
+<!-- Bump ?v= whenever style.css or app.js change, so browsers drop their cached copy -->
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+
+<!-- Decorative night sky -->
+<div id="star-field" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="moon" aria-hidden="true"></div>
+<svg class="constellation" aria-hidden="true" viewBox="0 0 220 120">
+  <polyline points="10,90 55,60 95,75 140,30 185,45 210,15" />
+  <circle cx="10" cy="90" r="2"/><circle cx="55" cy="60" r="2.4"/><circle cx="95" cy="75" r="1.8"/>
+  <circle cx="140" cy="30" r="2.8"/><circle cx="185" cy="45" r="2"/><circle cx="210" cy="15" r="2.4"/>
+</svg>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="eyebrow">
+        <span class="eyebrow-star">✦</span> Our bucket list
+        <span id="connection-status" class="connection-status">Connecting…</span>
+      </div>
+      <h1>
+        <span class="k">Kirti</span>
+        <span class="duo" aria-label="and">🤝</span>
+        <span class="a">Amol</span>
+        <span class="spark s1" aria-hidden="true">✦</span>
+        <span class="spark s2" aria-hidden="true">✧</span>
+      </h1>
+      <button type="button" id="together-chip" class="together-chip" data-action="set-together">✦ Add the day we met</button>
+    </div>
+    <div class="header-right">
+      <div class="header-tools">
+        <div id="progress" class="progress" title="Wishes done">
+          <div class="ring">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#a78bfa"/>
+                  <stop offset="100%" stop-color="#f472b6"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="24" cy="24" r="19"/>
+              <circle class="ring-fill" id="ring-fill" cx="24" cy="24" r="19"/>
+            </svg>
+            <span class="ring-text" id="ring-text">0%</span>
+          </div>
+          <div class="progress-label" id="progress-label"><b>0 of 0</b>wishes done</div>
+        </div>
+        <button type="button" id="me-btn" class="me-btn" title="Who are you? Tap to choose">?</button>
+      </div>
+      <nav>
+        <button id="nav-main" class="active"><span class="nav-ico">✦</span>Wishes</button>
+        <button id="nav-completed"><span class="nav-ico">✓</span>Completed</button>
+        <button id="nav-timeline"><span class="nav-ico">☾</span>Timeline</button>
+        <button id="nav-map"><span class="nav-ico">⌖</span>Map</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- MAIN PAGE -->
+  <div id="page-main">
+    <div class="add-panel">
+      <span class="panel-deco d1" aria-hidden="true">✦</span>
+      <span class="panel-deco d2" aria-hidden="true">✧</span>
+      <span class="panel-deco d3" aria-hidden="true">·</span>
+
+      <div class="panel-head">
+        <div class="panel-icon" aria-hidden="true">🌠</div>
+        <div>
+          <h2>Make a wish</h2>
+          <p>Write it down — the stars are listening.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <input type="text" id="new-title" placeholder="What's the wish? e.g. Skydive over the Alps" maxlength="120">
+      </div>
+      <div class="row">
+        <textarea id="new-desc" placeholder="Add a little detail (optional)"></textarea>
+      </div>
+      <div class="row">
+        <div class="category-picker">
+          <div class="category-picker-label">Category</div>
+          <div id="category-chips" class="category-chips"></div>
+          <input type="text" id="new-category-custom" placeholder="Type a new category…" maxlength="40" style="display:none;">
+        </div>
+      </div>
+      <div class="row row-actions">
+        <div class="who-wrap">
+          <div class="category-picker-label">Whose wish?</div>
+          <div class="who-toggle">
+            <button type="button" id="pick-kirti" class="sel-kirti">KIRTI</button>
+            <button type="button" id="pick-amol">AMOL</button>
+            <button type="button" id="pick-together">US</button>
+          </div>
+        </div>
+        <div class="date-wrap">
+          <div class="category-picker-label">Target date <span class="opt">(optional)</span></div>
+          <input type="date" id="new-date" class="input">
+        </div>
+        <button class="add-btn" id="add-wish"><span class="add-plus">+</span> Add to list</button>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-wrap"><input type="search" id="search-main" class="input search" placeholder="Search wishes…" aria-label="Search wishes"></div>
+      <div class="select-wrap"><select id="main-filter" aria-label="Filter by category"></select></div>
+      <button type="button" class="surprise-btn" data-action="surprise">🎲 Surprise me</button>
+    </div>
+
+    <div id="main-grid"></div>
+    <div id="main-empty" class="empty" style="display:none;">
+      <div class="empty-art" aria-hidden="true"><span class="orbit"></span><span class="planet"></span><span class="sat">✦</span></div>
+      <h3>Nothing here yet</h3>
+      <p>Add the first wish above — it'll show up in your own style.</p>
+    </div>
+  </div>
+
+  <!-- COMPLETED PAGE -->
+  <div id="page-completed" style="display:none;">
+    <div class="filter-bar">
+      <div class="search-wrap"><input type="search" id="search-completed" class="input search" placeholder="Search completed wishes…" aria-label="Search completed wishes"></div>
+      <div class="select-wrap"><select id="completed-filter" aria-label="Filter by category"></select></div>
+    </div>
+
+    <div id="completed-grid"></div>
+    <div id="completed-empty" class="empty" style="display:none;">
+      <div class="empty-art" aria-hidden="true"><span class="orbit"></span><span class="planet"></span><span class="sat">✓</span></div>
+      <h3>Nothing completed yet</h3>
+      <p>Finish a wish on the main page and it'll land here.</p>
+    </div>
+
+    <button class="toggle-archived" id="toggle-archived">Show archived</button>
+    <div id="archived-section" style="display:none;">
+      <div class="section-label">Archived</div>
+      <div id="archived-grid"></div>
+    </div>
+  </div>
+
+  <!-- TIMELINE PAGE -->
+  <div id="page-timeline" style="display:none;">
+    <div class="page-head">
+      <h2>Our story so far</h2>
+      <p>Every wish you've made come true, newest first.</p>
+    </div>
+    <div id="timeline"></div>
+    <div id="timeline-empty" class="empty" style="display:none;">
+      <div class="empty-art" aria-hidden="true"><span class="orbit"></span><span class="planet"></span><span class="sat">☾</span></div>
+      <h3>Your story starts soon</h3>
+      <p>Complete a wish and it becomes the first chapter here.</p>
+    </div>
+  </div>
+
+  <!-- MAP PAGE -->
+  <div id="page-map" style="display:none;">
+    <div class="page-head">
+      <h2>Places we'll go</h2>
+      <p id="map-count">Pin a place on any wish and it shows up here.</p>
+    </div>
+    <div id="map-callout"></div>
+    <div class="map-wrap"><div id="map"></div></div>
+    <div id="map-unpinned"></div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="foot-line" aria-hidden="true"></span>
+  <p>made with <span class="foot-star">✦</span> by two friends under the same stars</p>
+  <span class="foot-line" aria-hidden="true"></span>
+</footer>
+
+<div id="auth-gate" class="auth-gate" hidden></div>
+
+<script type="module" src="app.js?v=15"></script>
+</body>
+</html>
